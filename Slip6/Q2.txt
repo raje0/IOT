@@ -1,0 +1,58 @@
+Q.2 Write a program to get temperature notification using Arduino. 
+
+Components:
+Arduino UNO R3
+Search: ARDUINO UNO R3
+
+Temperature Sensor – LM35
+Search:
+➡ LM35
+This is the standard temperature sensor used in Arduino assignments.
+
+LED (Notification LED)
+Search:
+➡ LED-RED (or any color)
+
+Resistor (220Ω)
+Search:
+➡ RES
+Used with LED.
+
+Cononections:
+LM35:
+Left pin (Vcc) → Arduino 5V
+Middle pin (OUT) → A0
+Right pin (GND) → Arduino GND
+
+LED:
+D13 → 220Ω resistor → LED Anode (+)
+LED Cathode (–) → GND
+
+Program:
+
+int sensorPin = A0;
+int ledPin = 13;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  int sensorValue = analogRead(sensorPin);
+
+  float voltage = sensorValue * (5.0 / 1023.0);
+  float temperature = voltage * 100; 
+
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+
+  if (temperature > 30) {  
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+
+  delay(500);
+}

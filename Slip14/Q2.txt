@@ -1,0 +1,43 @@
+Q. 2 Write a program to detects the vibration of an object with sensor using Arduino. 
+Components: 
+Search in Proteus:
+ARDUINO UNO R3
+POTENTIOMETER
+LED-RED
+Resistor (220Ω)
+Ground
+
+Connections:
+Vibration Sensor (Potentiometer):
+Left pin   → 5V
+Right pin  → GND
+Middle pin → A0
+
+LED:
+Pin 13 → 220Ω resistor → LED anode (+)
+LED cathode (–) → GND
+
+
+Program:
+int sensorPin = A0;
+int ledPin = 13;
+int sensorValue = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  sensorValue = analogRead(sensorPin);
+  Serial.print("Vibration Value: ");
+  Serial.println(sensorValue);
+
+  if (sensorValue > 500) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+
+  delay(200);
+}

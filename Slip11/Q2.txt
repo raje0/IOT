@@ -1,0 +1,131 @@
+(a) Light an LED through Python program
+Components Needed
+In Proteus: Raspberry Pi 3 Model B
+1 × LED
+1 × 220Ω resistor
+Connections (LED → Raspberry Pi)
+GPIO 17  → 220Ω Resistor → LED Anode (+)
+LED Cathode (–) → GND
+
+Program:
+
+from machine import Pin
+import time
+
+led = Pin(15, Pin.OUT)  # LED connected to GPIO15
+
+while True:
+    led.on()
+    print("LED ON")
+    time.sleep(1)
+    led.off()
+    print("LED OFF")
+    time.sleep(1)
+
+(b) Two switches → controlling two LEDs
+Components Needed
+Raspberry Pi
+2 × LEDs
+2 × 220Ω resistors
+2 × Push buttons (tactile switches)
+
+Connections:
+LED1: GPIO 17 → 220Ω → LED (+), LED (–) → GND  
+LED2: GPIO 27 → 220Ω → LED (+), LED (–) → GND  
+
+Switch1: GPIO 5 → Button → GND  
+Switch2: GPIO 6 → Button → GND
+
+Program:
+from machine import Pin
+import time
+button1 = Pin(14, Pin.IN)  # No internal pull-down
+button2 = Pin(16, Pin.IN)  # No internal pull-down
+
+led1 = Pin(15, Pin.OUT)
+led2 = Pin(17, Pin.OUT)
+
+led1.off()
+led2.off()
+
+print("=== USING EXTERNAL PULL-DOWN RESISTORS ===")
+print("Reading button states every second...")
+
+while True:
+    b1_state = button1.value()
+    b2_state = button2.value()
+    
+    print(f"Button1: {b1_state}, Button2: {b2_state}")
+    
+    if b1_state == 1:
+        print("  → Button 1 is ACTIVE (pressed)")
+        led1.on()
+    else:
+        led1.off()
+        
+    if b2_state == 1:
+        print("  → Button 2 is ACTIVE (pressed)") 
+        led2.on()
+    else:
+        led2.off()
+    
+    time.sleep(1)
+
+(c) Flash an LED: ON/OFF time taken from file
+Components Needed
+Raspberry Pi
+1 × LED
+1 × 220Ω resistor
+
+Connections:
+GPIO 17 → 220Ω → LED Anode (+)
+LED Cathode (–) → GND
+
+Program:
+from machine import Pin
+import time
+
+led = Pin(15, Pin.OUT)
+def read_times_from_file(filename='times.txt'):
+    try:
+        with open(filename, 'r') as file:
+            lines = file.readlines()
+            on_time = float(lines[0].strip())
+            off_time = float(lines[1].strip())
+            return on_time, off_time
+    except:
+        print("Error reading file, using default times (1.0s on, 0.5s off)")
+        return 1.0, 0.5
+def create_default_file(filename='times.txt'):
+    try:
+        with open(filename, 'w') as file:
+            file.write("1.0\n")   # On time in seconds
+            file.write("0.5\n")   # Off time in seconds
+        print("Created default times.txt file")
+    except:
+        print("Error creating file")
+
+print("LED Flasher with File-based Timing")
+print("===================================")
+
+on_time, off_time = read_times_from_file()
+
+print(f"Loaded from file: ON time = {on_time}s, OFF time = {off_time}s")
+print("Starting LED flash cycle...")
+print("Press Ctrl+C to stop")
+
+try:
+    while True:
+        # LED ON
+        led.on()
+        print(f"LED ON for {on_time} seconds")
+        time.sleep(on_time)
+        
+        # LED OFF  
+        led.off()
+        print(f"LED OFF for {off_time} seconds")
+        time.sleep(off_time)
+
+except KeyboardInterrupt:
+    print("\nProgram stopped by user")
+    led.off()

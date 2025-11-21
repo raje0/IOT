@@ -1,0 +1,63 @@
+Q.2 Start Raspberry Pi and execute various Linux commands in command terminal window: ls, cd, touch, mv, rm, man, mkdir, rmdir, tar, gzip, cat, more, less, ps, sudo, cron, chown, chgrp, pingetc.
+Dont need Protuse use Ubuntu 
+Program:
+1. ls — list files
+ls
+
+2. cd — change directory
+cd /
+cd home
+cd ..
+
+3. touch — create a file
+touch file1.txt
+
+4. mv — move or rename a file
+mv file1.txt file2.txt
+
+5. rm — remove a file
+rm file2.txt
+
+6. man — open manual
+man ls
+
+7. mkdir — create a directory
+mkdir testfolder
+
+8. rmdir — remove empty directory
+rmdir testfolder
+
+9.tar — create tar archive
+tar -cvf myfiles.tar /home
+
+10. gzip — compress file
+touch demo.txt
+gzip demo.txt
+
+11. cat — display file content
+cat /etc/os-release
+
+12. more — page-by-page output
+more /etc/passwd
+
+13. less — advanced viewer
+less /etc/passwd
+(Press q to exit)
+
+14. ps — show running processes
+ps
+
+15. sudo — run as admin
+sudo ls
+
+16. cron — edit scheduled tasks
+crontab -e
+
+17. chown — change file owner
+sudo chown root file.txt
+
+18. chgrp — change group
+sudo chgrp sudo file.txt
+
+19. ping — check internet
+ping google.com

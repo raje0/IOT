@@ -1,0 +1,67 @@
+Q.2 Write a program for LDR to vary the light intensity of LED using Arduino. 
+
+Components:
+Arduino UNO R3
+Search: ARDUINO UNO R3
+
+LDR (Light Dependent Resistor)
+Search: LDR
+Resistor – 10kΩ (for voltage divider)
+
+Search: RES
+Set value: 10kΩ
+
+LED
+Search: LED-RED
+
+Resistor – 220Ω (for LED current limit)
+Search: RES
+Set value: 220Ω
+
+CONNECTIONS:
+LDR:
+Pin 1 → 5V
+Pin 2 → A0
+10k resistor between A0 and GND
+
+LED:
+D9 → 220Ω resistor → LED Anode (+)
+LED Cathode (–) → GND
+
+
+Program:
+const int ldrPin = A0;      
+const int ledPin = 9;       
+
+int ldrValue = 0;           
+int ledBrightness = 0;      
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+  pinMode(ldrPin, INPUT);
+  
+  Serial.println("💡 LDR Controlled LED System");
+  Serial.println("============================");
+  Serial.println("Dark → LED Bright | Light → LED Dim");
+  Serial.println("============================");
+}
+
+void loop() {
+ 
+  ldrValue = analogRead(ldrPin);
+  ledBrightness = map(ldrValue, 0, 1023, 255, 0);
+  
+ 
+  ledBrightness = constrain(ledBrightness, 0, 255);
+  
+  
+  analogWrite(ledPin, ledBrightness);
+
+  Serial.print("🔅 LDR Value: ");
+  Serial.print(ldrValue);
+  Serial.print(" | 💡 LED Brightness: ");
+  Serial.println(ledBrightness);
+  
+  delay(200); 
+}

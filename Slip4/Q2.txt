@@ -1,0 +1,47 @@
+Q.2 Write a program to sense a finger when it is placed on the board Arduino.
+Components:
+Arduino UNO R3
+Proteus search: ARDUINO UNO R3
+
+Tactile Button (Push Button)
+Proteus search: PUSH BUTTON or SW-PB
+
+LED
+Proteus search: LED-RED
+Resistor (220Ω)
+Proteus search: RES
+
+
+Connections:
+Button:
+Pin 1 → Arduino D2
+Pin 2 → Arduino GND
+
+LED:
+D13 → 220Ω resistor → LED Anode (+)
+LED Cathode (–) → GND
+
+
+
+const int buttonPin = 2;
+const int ledPin = 13;
+int buttonState = 0;
+
+void setup() {
+  pinMode(buttonPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  buttonState = digitalRead(buttonPin);
+  
+  if (buttonState == HIGH) {
+    digitalWrite(ledPin, HIGH);
+    Serial.println("Finger Pressed!");
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  
+  delay(100);
+}

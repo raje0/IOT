@@ -1,0 +1,67 @@
+Q.2 Write a program to measure the distance using ultrasonic sensor and make LED blink using Arduino./
+Comonents:
+Search in Proteus: HC-SR04
+Search in Proteus: ARDUINO UNO R3
+Search in Proteus: LED-RED
+Search in Proteus: RES Value: 220 ohm
+
+
+
+Connections: 
+HC-SR04 VCC  → Arduino 5V
+HC-SR04 GND  → Arduino GND
+HC-SR04 TRIG → Arduino D9
+HC-SR04 ECHO → Arduino D10
+
+Arduino D3 → 220Ω resistor → LED Anode (+)
+LED Cathode (–) → GND
+
+const int trigPin = 9;
+const int echoPin = 10;
+const int ledPin = 13;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("=== ULTRASONIC DISTANCE SENSOR ===");
+}
+
+void loop() {
+  // Measure distance
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  
+  long duration = pulseIn(echoPin, HIGH);
+  int distance = duration * 0.034 / 2;
+  
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+  
+  // LED control based on distance
+  if (distance < 30) {
+    // Close object - fast blink
+    digitalWrite(ledPin, HIGH);
+    delay(100);
+    digitalWrite(ledPin, LOW);
+    delay(100);
+    Serial.println("Object CLOSE - Fast blinking");
+  } else if (distance < 100) {
+    // Medium distance - slow blink
+    digitalWrite(ledPin, HIGH);
+    delay(500);
+    digitalWrite(ledPin, LOW);
+    delay(500);
+    Serial.println("Object MEDIUM - Slow blinking");
+  } else {
+    // Far away - LED off
+    digitalWrite(ledPin, LOW);
+    Serial.println("Object FAR - LED off");
+    delay(1000);
+  }
+}
